@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Superresolución · Volúmenes de Mesa</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:#142e42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;line-height:1.45}
+main{max-width:1410px;margin:auto;padding:26px 4vw 42px}header,.flex,.inputs,.group,.tabs,.blockhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.flex,.blockhead{justify-content:space-between}header{align-items:flex-end;margin-bottom:22px}
+h1{font-size:clamp(24px,3vw,38px);letter-spacing:-1.35px;line-height:1.15;margin:6px 0 0;font-weight:690}p{margin:0}small,.over{font-size:12px;font-weight:660;color:#006e6e;letter-spacing:1.35px;text-transform:uppercase}
+.meta{font-size:14px;text-align:right;color:#466277}.meta strong{display:block;color:#1a384b}
+button,select{font:inherit;color:inherit;border:1px solid #c8d4db;background:#fff;border-radius:6px;padding:8px 13px;cursor:pointer;font-size:14px;line-height:1.35;min-height:36px}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #da8c44;outline-offset:3px}button:hover{background:#e0efee}button[aria-pressed=true]{color:#fff;border-color:#006866;background:#006866}
+.tabs{gap:5px}.tabs button{font-weight:600}select{max-width:100%;padding-right:25px}
+#stage{background:#081624;color:#f3f8ff;border-radius:12px;margin-top:15px;overflow:hidden}
+#pair{display:grid;grid-template-columns:1fr 1fr}section{min-width:0;padding:18px 16px 0}section+section{border-left:1px solid #344453}
+.blockhead{margin:0 7px;align-items:center;gap:6px}.name{color:#93e1d9;font-size:clamp(15px,1.4vw,19px);font-weight:620}.sub{font-size:13px;color:#b8cbda}
+canvas{display:block;width:100%;height:auto;aspect-ratio:1.56;cursor:grab;touch-action:none;background:#081624}
+canvas:active{cursor:grabbing}canvas.plano{cursor:crosshair}
+#legend{display:flex;align-items:center;justify-content:center;border-top:1px solid #273847;margin:0 20px;padding:14px 0;gap:26px}
+#hues{width:44%}#ramp{height:10px;border-radius:3px}#ticks{display:flex;justify-content:space-between;font-size:12px;color:#b7ccd6;margin-top:4px;position:relative;height:16px}
+#ticks span{position:absolute;transform:translateX(-50%)}#unit{font-size:13px;color:#e6eff5;min-width:90px}
+#camera{font-size:12px;color:#b7ccd6;text-align:right}#detail{background:#102739;text-align:center;padding:9px 15px;font-size:13px;color:#cedee7}
+.inputs{gap:13px 24px;font-size:14px;padding:15px 0}.group{gap:8px}label{font-weight:590}output{color:#00716e;font-size:13px;font-weight:650}
+input[type=range],input[type=checkbox]{accent-color:#057674;vertical-align:middle}input[type=range]{width:125px}input[type=checkbox]{width:17px;height:17px}
+#info{display:grid;grid-template-columns:1fr 1fr;gap:36px;border-top:1px solid #c7d4d8;padding:18px 0 0;color:#365468;font-size:15px}
+#info h2{font-size:17px;margin:0 0 5px;font-weight:675;color:#142e42}#read{color:#006e6e;font-weight:580;font-size:14px;padding-top:9px}
+#foot{font-size:12.5px;line-height:1.6;color:#48667b;margin-top:19px;border-top:1px solid #cedade;padding-top:13px}
+[hidden]{display:none!important}
+@media(max-width:850px){main{padding:17px 2.6vw 25px}.meta{text-align:left}section{padding:12px 5px 0}.sub{font-size:11px}.name{font-size:15px}.inputs{gap:9px}#legend{gap:15px;margin:0 12px}#camera{display:none}#hues{width:62%}#info{gap:17px;font-size:14px}}
+@media(max-width:620px){.meta{display:none}#pair{grid-template-columns:100%}section+section{border-left:0;border-top:1px solid #344453}#info{grid-template-columns:1fr}.tabs button{padding:7px 9px;font-size:13px}#detail{font-size:12px}.inputs{font-size:13px}select{width:100%}#unit{font-size:11px;min-width:auto}#ticks{font-size:10px}.blockhead{padding-left:4px}#legend{padding-top:10px}canvas{aspect-ratio:1.75}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="over">Electrodinámica II &nbsp; / &nbsp; Mesa et al. 2005</div><h1>Campo y transmisión en 3D</h1></div>
+<div class="meta"><strong>3 GHz &nbsp; · &nbsp; d = 4 mm &nbsp; · &nbsp; R = 0 Ω</strong>Espiras de radio 5 mm &nbsp; / &nbsp; plano imagen a 8 mm</div></header>
+<div class="flex">
+<select id="pairing" aria-label="Comparación">
+<option value="h">|Hz| · Fuente e imagen</option>
+<option value="v">|H| vectorial · Fuente e imagen</option>
+<option value="hv">|Hz| · Lente y vacío</option>
+<option value="error">Error de Hz · Lente y vacío</option>
+<option value="s">|S₂₁| · Reactiva y dinámica</option>
+<option value="sr">|S₂₁| · Reactiva con y sin lente</option>
+<option value="sd">|S₂₁| · Dinámica con y sin lente</option>
+</select>
+<nav class="tabs" aria-label="Representación">
+<button data-mode="vol" aria-pressed="true">Volumen</button><button data-mode="iso">Isosuperficie</button><button data-mode="mip">Máximo</button>
+<button data-mode="xy">XY</button><button data-mode="xz">XZ</button><button data-mode="yz">YZ</button>
+</nav>
+</div>
+<div id="stage">
+<div id="pair">
+<section><div class="blockhead"><span class="name" id="ta"></span><span class="sub" id="sa"></span></div>
+<canvas id="a" width="600" height="385" tabindex="0" aria-label="Primer volumen. Usa las flechas para rotar."></canvas></section>
+<section><div class="blockhead"><span class="name" id="tb"></span><span class="sub" id="sb"></span></div>
+<canvas id="b" width="600" height="385" tabindex="0" aria-label="Segundo volumen. Usa las flechas para rotar."></canvas></section>
+</div>
+<div id="legend"><div id="unit"></div><div id="hues"><div id="ramp"></div><div id="ticks"></div></div><div id="camera"></div></div>
+<div id="detail" aria-live="polite"></div>
+</div>
+<div class="inputs">
+<div id="param" class="group"><label for="val" id="vl">Opacidad</label><input type="range" id="val"><output for="val" id="vo"></output></div>
+<div id="cam" class="group"><label for="tilt">Elevación</label><input id="tilt" type="range" min="-90" max="90" value="25"><output for="tilt" id="to">25°</output>
+<label class="group"><input type="checkbox" id="half"> Abrir por la mitad</label></div>
+<div id="short" class="group" hidden><button data-z="-1.2">−1,2 mm</button><button data-z="0">0 mm</button><button data-z="1.2">+1,2 mm</button></div>
+<button id="reset">Restablecer</button><button id="save">Guardar PNG</button>
+</div>
+<div id="info">
+<div><h2 id="what"></h2><p id="explain"></p><p id="read" aria-live="polite"></p></div>
+<div><h2>Cómo leer esta vista</h2><p id="how"></p></div>
+</div>
+<p id="foot"></p>
+</main>
+<script>
+/*__MOTOR__*/
+</script>
+<script>
+'use strict';
+const job=/*__DATOS__*/;
+const $=id=>document.getElementById(id),can=[$('a'),$('b')],data={};
+for(const key in job.campos){
+    const s=atob(job.campos[key]),u=new Uint8Array(s.length);
+    for(let j=0;j<s.length;j++) u[j]=s.charCodeAt(j);
+    data[key]={...job.grid,a:new Float32Array(u.buffer)};
+}
+delete job.campos;
+const captions={
+ Hf:'Fuente aislada',Hi:'Imagen con lente',Hv:'Control sin lente',Vf:'Fuente aislada',Vi:'Imagen con lente',
+ Ei:'Error con lente',Ev:'Error sin lente',Sr:'Lente · red reactiva',Sv:'Vacío · red reactiva',Sd:'Lente · red dinámica',Sdv:'Vacío · red dinámica'
+};
+const pairs={h:['Hf','Hi'],v:['Vf','Vi'],hv:['Hi','Hv'],error:['Ei','Ev'],s:['Sr','Sd'],sr:['Sr','Sv'],sd:['Sd','Sdv']};
+const textos={
+ h:['Una imagen que depende del plano','La espira aislada sirve de objeto. Se compara el módulo de la componente longitudinal con el que produce la lente a 8 mm más allá. En XY, alterna ζ = −1,2 y +1,2 mm. La imagen se parece más al objeto en el segundo plano.'],
+ v:['Campo magnético completo','Se muestra √(|Hρ|² + |Hz|²). El campo azimutal es cero por simetría. El cambio de signo de la componente radial de la fuente al atravesar ζ = 0 no se ve en el módulo.'],
+ hv:['Mismo detector, diferente trayecto','Se compara el campo sin receptor en idénticas posiciones. El control es la propagación directa en vacío. La lente recupera detalles finos y produce oscilaciones intensas en su cara posterior.'],
+ error:['Error de los fasores','Se representa |Hensayo − Hfuente| para la componente z. El módulo se toma después de restar números complejos. No se desplazan máximos ni se corrigen escalas. Se excluye la sección del alambre.'],
+ s:['Localizar una espira conocida','La red reactiva conserva la reactancia mutua y L estática. La dinámica incluye radiación y reflexión propias. En la primera hay varios puntos adaptados. Abre la isosuperficie por la mitad para ver la cresta anular.'],
+ sr:['El papel de la adaptación','Se desplaza el centro del receptor a lo largo de x, y y z con su plano paralelo a la lente. El acoplamiento reactivo pasa por el valor óptimo. Al retirar la placa, la señal axial decrece en esta ventana.'],
+ sd:['El efecto de las impedancias propias','Ambas redes incorporan el retardo de las espiras. Al insertar la lente se añade la reacción del campo reflejado. El máximo axial de transmisión localiza el receptor óptimo para esta fuente conocida.']
+};
+const clave=$('pairing'),val=$('val');
+let modo='vol',phi=-60,el=25,campo=true,keys=[],R=10,pos=0,op=1,iso=160,active=null,lastX,lastY,delay,raf,results=[];
+const n=(v,d=2)=>Number(v).toFixed(d).replace('.',',').replace('-','−');
+const corte=()=>['xy','xz','yz'].includes(modo);
+function leyenda(){
+    let pal=campo?job.h:job.s,stops=[];
+    for(let j=0;j<256;j+=5)stops.push('rgb('+pal.slice(3*j,3*j+3).join(',')+')');
+    $('ramp').style.background='linear-gradient(90deg,'+stops.join(',')+')';
+    $('ticks').innerHTML=(campo?[1,10,100,1000,3162]:[-60,-50,-40,-30,-20,-10,0]).map(x=>'<span style="left:'+(campo?Math.log10(x)/3.5:(x+60)/60)*100+'%">'+n(x,0)+'</span>').join('');
+    $('unit').textContent=campo?(clave.value==='error'?'|ΔHz| · A/m':clave.value==='v'?'|H| · A/m':'|Hz| · A/m'):'|S₂₁| · dB';
+}
+function configurar(){
+    keys=pairs[clave.value]; campo=keys[0][0]!=='S';R=campo?10:4;
+    document.querySelectorAll('[data-mode]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.mode===modo));
+    $('cam').hidden=corte();$('param').hidden=modo==='mip';$('short').hidden=modo!=='xy';
+    const opciones=modo==='iso'?(campo?['Nivel',1,3000,1,iso]:['Nivel',.001,1,.001,iso]):
+        corte()?(modo==='xy'?['ζ',-1.6,3.2,.01,pos]:[modo==='xz'?'y':'x',-R,R,.01,pos]):['Opacidad',.1,4,.1,op];
+    $('vl').textContent=opciones[0];['min','max','step','value'].forEach((v,i)=>val[v]=opciones[i+1]);
+    for(let j=0;j<2;j++){
+        const key=keys[j],a=j?'b':'a';
+        $('t'+a).textContent=captions[key];
+        $('s'+a).textContent=key.endsWith('f')?'z = ζ':key[0]==='E'?'ζ frente a 8 mm + ζ':'z = 8 mm + ζ';
+        can[j].classList.toggle('plano',corte());
+    }
+    $('what').textContent=textos[clave.value][0]; $('explain').textContent=textos[clave.value][1];
+    $('how').textContent=({vol:'El color local se acumula con opacidad por longitud de trayecto. La imagen compuesta no se lee como un valor puntual. Usa un corte para medirlo.',iso:'Se muestra el primer cruce del nivel elegido en cada rayo. Las sombras indican orientación. Un nivel superior al máximo produce una vista vacía.',mip:'Cada píxel conserva la mayor amplitud encontrada en su rayo. La proyección no distingue a qué profundidad ocurrió.',xy:'Sección a distancia local ζ del plano de referencia. La máscara gris corresponde al interior del conductor. El color representa amplitud local.',xz:'Corte vertical con y constante. La altura ζ recorre 4,8 mm, sin exageración. En y = 0 coincide con el corte YZ central.',yz:'Corte vertical con x constante. La igualdad de los cortes centrales se debe a la simetría circular de las dos espiras.'})[modo];
+    $('detail').textContent=corte()?'Mueve el puntero sobre un corte para consultar las dos magnitudes en la misma posición.':'Arrastra en cualquiera de las vistas para rotar ambas. El giro azimutal se distingue mejor con la mitad abierta.';
+    $('read').textContent='';
+    $('foot').textContent=(campo?'Corriente de 1 A eficaz en la fuente. ':'Potencia incidente de 1 W en el puerto 1. ')+'FEM espectral TE e integración de Hankel. Las coordenadas están en mm. ζ va de −1,6 a +3,2 mm. El visor interpola módulos cada '+n(job.grid.h)+' mm y mantiene escalas idénticas en ambos paneles. '+(campo?'Se usa una escala logarítmica. El metal queda fuera del modelo de campo.':'R = 0 Ω y Z₀ = 50 Ω. Los colores representan 20 log₁₀ |S₂₁| con el mismo límite inferior de −60 dB.');
+    leyenda(); actualizar(false);
+}
+function rotular(ctx,p,res){
+    const {w,h,theta,phi}=p,sc=res.escala, f=w/560;
+    const s=Math.sin(theta*Math.PI/180),c=Math.cos(theta*Math.PI/180);
+    ctx.lineWidth=Math.max(.6,1.05*f);ctx.strokeStyle='#a3c1ce7a';ctx.fillStyle='#dceef6';ctx.font=(14*f)+'px Arial';
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.save();ctx.translate(w/2,h/2);
+    function line(x,y,xx,yy){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(xx,yy);ctx.stroke()}
+    if(corte()){
+        const top=modo==='xy'?R:2.4;
+        ctx.strokeRect(-sc*R,-sc*top,sc*R*2,sc*top*2);
+        for(let k=-1;k<=1;k++){
+            ctx.fillText(n(k*R,0),k*sc*R,sc*top+14*f);
+            ctx.fillText(modo==='xy'?n(k*R,0):n(.8+2.4*k,1),-sc*R-19*f,-k*sc*top);
+        }
+        ctx.fillText(modo==='yz'?'y':'x',sc*R+23*f,sc*top+14*f);
+        ctx.fillText(modo==='xy'?'y':'ζ',-sc*R-19*f,-sc*top-18*f);
+        ctx.setLineDash([4*f,5*f]);
+        line(-sc*R,modo==='xy'?0:sc*.8,sc*R,modo==='xy'?0:sc*.8);
+        line(0,-top*sc,0,top*sc);
+    }else{
+        for(const k of [-1,1]){
+            ctx.beginPath();ctx.ellipse(0,-k*2.4*c*sc,sc*R,sc*R*Math.abs(s),0,0,2*Math.PI);ctx.stroke();
+            line(k*sc*R,-2.4*c*sc,k*sc*R,2.4*c*sc);
+        }
+        ctx.strokeStyle='#eff6ff';ctx.lineWidth=2*f;
+        const base=campo?5:2;
+        line(-.45*w,.421*h,-.45*w+base*sc,.421*h);
+        ctx.textAlign='left';ctx.fillText(base+' mm',-.45*w+base*sc+9*f,.421*h);
+        if(modo==='iso'&&!res.nHits){ctx.textAlign='center';ctx.fillText('Sin cruce a este nivel',0,0)}
+        ctx.translate(.39*w,.35*h);
+        const az=phi*Math.PI/180;
+        const arr=[[-Math.sin(az),s*Math.cos(az),'x','#f4bd87'],[Math.cos(az),s*Math.sin(az),'y','#7fcfc6'],[0,-c,'ζ','#d7e1f4']];
+        ctx.textAlign='center';ctx.lineWidth=1.2*f;
+        for(const [x,y,name,color] of arr){
+            if(x*x+y*y<.07)continue;
+            ctx.strokeStyle=ctx.fillStyle=color;line(0,0,x*26*f,y*26*f);ctx.fillText(name,x*39*f,y*39*f);
+        }
+    }
+    ctx.restore();
+}
+function render(bajo=false){
+    const ratio=can[0].clientWidth/can[0].clientHeight||1.56;
+    const w=bajo?260:Math.min(920,Math.round(can[0].clientWidth*Math.min(1.7,window.devicePixelRatio||1)));
+    const h=Math.round(w/ratio);
+    const p={w,h,R,modo,phi,theta:el,iso,corte:$('half').checked,paso:bajo?.105:(modo==='iso'?.02:.04),zoom:1,plano:pos,ganancia:op,campo};
+    for(let j=0;j<2;j++){
+        const cv=can[j], ctx=cv.getContext('2d'),D=data[keys[j]];
+        const res=Mesa3D.dibujar(D,campo?job.h:job.s,p);
+        cv.width=w;cv.height=h;
+        ctx.putImageData(new ImageData(res.img,w,h),0,0);rotular(ctx,p,res);
+        results[j]=res;
+    }
+}
+function actualizar(lento){
+    $('vo').textContent=corte()?n(pos)+' mm':modo==='iso'?(campo?n(iso,0)+' A/m':n(iso,3)):n(op,1)+'×';
+    $('to').textContent=n(el,0)+'°'; $('tilt').value=el;
+    $('camera').textContent=corte()?'Distancias en mm':'Azimut '+n(phi,0)+'°  ·  Radio '+R+' mm';
+    clearTimeout(delay);cancelAnimationFrame(raf);
+    if(lento&&!corte()){
+        raf=requestAnimationFrame(()=>render(true));delay=setTimeout(()=>render(),155);
+    }else raf=requestAnimationFrame(()=>render());
+}
+function reset(){
+    phi=-60;el=campo?25:19;op=1;pos=0;iso=campo?160:.5;$('half').checked=false;
+    configurar();
+}
+function orientar(dx,dy){
+    el=Math.max(-90,Math.min(90,el+dy));phi=((phi+dx+540)%360)-180;
+    actualizar(true);
+}
+clave.onchange=()=>{campo=clave.value[0]!=='s';reset()};
+val.oninput=()=>{if(corte())pos=+val.value;else if(modo==='iso')iso=+val.value;else op=+val.value;actualizar(true)};
+$('tilt').oninput=()=>{el=+$('tilt').value;actualizar(true)};
+$('half').onchange=()=>actualizar(false);$('reset').onclick=reset;
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{modo=b.dataset.mode;pos=0;configurar()});
+document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{pos=+b.dataset.z;val.value=pos;actualizar(false)});
+for(const cv of can){
+    cv.onkeydown=e=>{if(!corte()&&e.key.startsWith('Arrow')){e.preventDefault();orientar(e.key==='ArrowLeft'?-5:e.key==='ArrowRight'?5:0,e.key==='ArrowDown'?-5:e.key==='ArrowUp'?5:0)}};
+    cv.onpointerdown=e=>{if(corte()){leer(e);return}active=e.pointerId;cv.setPointerCapture(active);lastX=e.clientX;lastY=e.clientY};
+    cv.onpointermove=e=>{if(corte()){leer(e);return}if(active!==e.pointerId)return;
+       orientar((e.clientX-lastX)*.6,(e.clientY-lastY)*.5);lastX=e.clientX;lastY=e.clientY};
+    cv.onpointerup=cv.onpointercancel=()=>{active=null;actualizar(false)};
+}
+function leer(e){
+    if(!results[0])return;
+    const cv=e.currentTarget,box=cv.getBoundingClientRect(),sc=results[0].escala;
+    const u=((e.clientX-box.left)/box.width-.5)*cv.width/sc,v=(.5-(e.clientY-box.top)/box.height)*cv.height/sc;
+    const x=modo==='yz'?pos:u,y=modo==='xy'?v:modo==='xz'?pos:u,z=modo==='xy'?pos:v+.8;
+    if(Math.abs(x)>R||Math.abs(y)>R||z<-1.6||z>3.2)return;
+    const valores=keys.map(key=>{let a=Mesa3D.muestra(data[key],Math.hypot(x,y),z);return !isFinite(a)?'hilo':campo?n(a,2)+' A/m':n(20*Math.log10(a),2)+' dB'});
+    $('read').textContent='x = '+n(x)+'   ·   y = '+n(y)+'   ·   ζ = '+n(z)+' mm     /     Izq. '+valores[0]+'   ·   Der. '+valores[1];
+}
+$('save').onclick=()=>{
+    render();const cv=document.createElement('canvas'),w=can[0].width,h=can[0].height;
+    cv.width=w*2;cv.height=h+115;const ctx=cv.getContext('2d');ctx.fillStyle='#081624';ctx.fillRect(0,0,w*2,h+115);
+    ctx.fillStyle='#99e0dd';ctx.font='bold '+Math.min(20,w/23)+'px Arial';ctx.textAlign='center';
+    for(let j=0;j<2;j++){ctx.fillText(captions[keys[j]],w*(.5+j),30);ctx.drawImage(can[j],w*j,44)}
+    ctx.font='14px Arial';ctx.fillStyle='#ffffff';
+    ctx.fillText($('unit').textContent+'   /   '+document.querySelector('button[aria-pressed=true]').textContent+'   /   '+(modo==='mip'?'':$('vl').textContent+' '+$('vo').textContent)+'   /   '+$('camera').textContent,w,h+70);
+    ctx.fillText('3 GHz   ·   d = 4 mm   ·   ζ ∈ [−1,6 a 3,2] mm   ·   '+(campo?'1 a 3162 A/m, log':'−60 a 0 dB'),w,h+96);
+    const link=document.createElement('a');link.href=cv.toDataURL('image/png');link.download='Mesa_'+clave.value+'_'+modo+'.png';link.click();
+};
+let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>actualizar(false),140)});
+reset();
+</script>
+</body>
+</html>

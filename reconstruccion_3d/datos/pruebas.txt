@@ -1,0 +1,25 @@
+test_amplitud_y_potencia (test_volumen.Anchuras)
+Para una gaussiana, la FWHM de amplitud es √2 veces la de potencia. ... ok
+test_anillo_y_lobulo_central (test_volumen.Anchuras)
+Un anillo a 3 mm y un lóbulo central admiten medidas distintas. ... ok
+test_ventana_o_hilo (test_volumen.Anchuras)
+Una ventana incompleta y el borde del metal impiden asignar anchura. ... ok
+test_divergencia_con_lente (test_volumen.Campos)
+El campo de salida satisface ∂ρ(ρHρ)/ρ + ∂zHz = 0 fuera del eje. ... ok
+test_mascara_del_conductor (test_volumen.Campos)
+El radio del hilo es 0,2 mm. Se conserva la traza del vacío. ... ok
+test_pico_y_ausencia_de_pico (test_volumen.Campos)
+El control en vacío tiene máximo de borde. La lente adapta en el interior. ... ok
+test_plano_fuera_del_eje (test_volumen.Campos)
+Verifica Hx, Hy y Hz por Biot y Savart retardado en x=−3, y=4 y z=1,2 mm. ... ok
+test_receptor_desplazado_en_vacio (test_volumen.Campos)
+Contrasta M [H] con la integral de Neumann en x=3, y=4 y z=8 mm. ... ok
+test_reflexion_axial (test_volumen.Campos)
+Bajo z → −z, Hz es par y Hρ impar en el vacío de la espira. ... ok
+test_vacio_hankel (test_volumen.Campos)
+Contrasta las transformadas J₀ y J₁ con la integral de corriente. ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.047s
+
+OK
