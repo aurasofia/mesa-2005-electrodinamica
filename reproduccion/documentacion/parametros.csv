@@ -1,0 +1,73 @@
+grupo,simbolo,parametro,valor,unidad,tipo,procedencia
+Frecuencia,f,Frecuencia de operación,3e9,Hz,Mesa,"Figura 2, pie"
+Frecuencia,ω,Frecuencia angular,1.884955592153876e10,rad/s,Derivado,2πf
+Vacío,c,Velocidad de la luz,299792458,m/s,Constante SI,scipy.constants.c
+Vacío,μ₀,Permeabilidad,1.25663706212e-6,H/m,Constante SI,scipy.constants.mu_0 de la ejecución
+Vacío,ε₀,Permitividad,8.8541878128e-12,F/m,Constante SI,scipy.constants.epsilon_0 de la ejecución
+Vacío,λ₀,Longitud de onda,0.0999308193333333,m,Derivado,"c/f, aproximadamente 100 mm en la página 235117-2"
+Vacío,k₀,Número de onda,62.8753506585504,rad/m,Derivado,ω/c
+Convención,t,Factor temporal,exp(−iωt),1,Mesa,Ecuación (1)
+Convención,F,Exponencial de la transformada inversa,exp[i(kₓx+kᵧy)],1,Mesa,"Ecuación (2), integral dividida por 4π²"
+Geometría,z₁,Centro de la fuente,0,m,Mesa,"Figura 1, pie"
+Geometría,d,Espesor de la placa,0.004,m,Mesa,"Figura 2, pie"
+Geometría,Δ,Separación entre fuente y primera cara,0.002,m,Mesa,"Figura 2, Δ=d/2"
+Geometría,z₋,Primera interfaz,0.002,m,Derivado,z₁+Δ
+Geometría,z₊,Segunda interfaz,0.006,m,Derivado,z₁+Δ+d
+Geometría,z_im,Plano imagen ideal,0.008,m,Derivado,"2d desde la fuente, página 235117-4"
+Geometría,r₁,Radio emisor,0.005,m,Mesa,"Figura 2, pie"
+Geometría,r₂,Radio receptor,0.005,m,Mesa,"Figuras 6 y 7, receptor idéntico al de entrada"
+Geometría,a,Radio del hilo,0.0002,m,Mesa,"Figura 2, pie"
+Geometría,ρ,Extensión lateral del medio,infinita,m,Hipótesis del modelo,"Invariancia de las capas en (2) y (3), sección 4 de la solicitud"
+Placa,Re εᵣ,Parte real de la permitividad relativa,-1,1,Mesa,"Figura 2, medio efectivo isótropo y homogéneo"
+Placa,Im εᵣ,Parte imaginaria de la permitividad relativa,0.001,1,Mesa,"Figura 2, pérdidas positivas para exp(−iωt)"
+Placa,Re μᵣ,Parte real de la permeabilidad relativa,-1,1,Mesa,"Figura 2, medio efectivo isótropo y homogéneo"
+Placa,Im μᵣ,Parte imaginaria de la permeabilidad relativa,0.001,1,Mesa,"Figura 2, pérdidas positivas para exp(−iωt)"
+Exterior,εᵣ,Permitividad relativa a ambos lados,1,1,Mesa,"β₀ de la ecuación (3), vacío"
+Exterior,μᵣ,Permeabilidad relativa a ambos lados,1,1,Mesa,"β₀ de la ecuación (3), vacío"
+Excitación,I₁,Corriente impuesta para el flujo,1,A,Mesa,"Página 235117-4, determinación de la primera columna de Z"
+Excitación,I₂,Corriente impuesta para el flujo,0,A,Mesa,"Página 235117-4, se intercambian los papeles para la otra columna"
+Excitación,a₁,Onda incidente para la medición en puerto 1,1,√W,Decisión numérica,"sistema_dos_puertos.resolver, fasores RMS, corrientes entrantes"
+Excitación,a₂,Onda incidente para la medición en puerto 2,0,√W,Decisión numérica,"sistema_dos_puertos.resolver, puerto 2 adaptado a Z₀"
+Red,Z₀,Impedancia de referencia en cada puerto,50,Ω,Mesa,"Página 235117-4, cálculo de la figura 6"
+Red,R₆,Resistencia adicional del detector,0,Ω,Mesa,"Figura 6 y página 235117-4, espiras sin pérdidas"
+Red,R₇,Resistencias adicionales del detector,0 / 100 / 500 / 1000 / 5000,Ω,Mesa,"Figura 7, leyenda de la gráfica, carga en serie"
+Red,L₁=L₂,Autoinductancia externa estática,2.07239392271915e-8,H,Aproximación elegida,"inductancias.delgada, μ₀r[ln(8r/a)−2], corriente superficial"
+Red,L_reg,Control estático con separación auxiliar a,2.07332969969283e-8,H,Aproximación elegida,"inductancias.neumann, integral regularizada"
+Red,ωL/Z₀,Reactancia propia normalizada,7.81274102755,1,Derivado,"Con la L de hilo delgado, comparar con ≈8 en página 235117-4"
+Red,R_rad,Resistencia de radiación de la espira uniforme en vacío,1.88902317207,Ω,Derivado,"ω Im ΔL_vac de inductancias.dinamica, solo variante dinámica"
+Red,M_red,Mutua usada en figuras 6 y 7 principales,Re M,H,Aproximación elegida,"simulaciones.red, idealización reactiva tras calcular el flujo complejo"
+Red,Z_diag,Variantes de control con M compleja,estática / dinámica,categoría,Aproximación elegida,"simulaciones.eje, modelo mixto o con retardo y reflexión"
+Figuras 4 y 5,x e y,Intervalo de reactancias normalizadas en el mapa,0 a 3,1,Mesa,"Ejes de la figura 4, la figura 5 amplía la ordenada para mostrar el máximo"
+Figuras 4 y 5,n,Puntos por eje del mapa,151,puntos,Decisión numérica,"figuras45.ejecutar, paso 0.02"
+Figura 5,y_max,Tope inicial de la búsqueda,4,1,Decisión numérica,"optimizacion.buscar_maximo, se duplica si el máximo está en un extremo"
+Figura 5,Δy,Paso inicial del barrido,0.05,1,Decisión numérica,optimizacion.buscar_maximo
+Mapas,x,Extensión lateral,-0.05 a 0.05,m,Mesa,"Ventana de las figuras 2, 3 y 6"
+Mapas,y,Coordenada fuera del corte,0,m,Mesa,Plano xz de las figuras 2 y 6
+Mapas,z/d,Intervalo de observación,1.6 a 2.8,1,Mesa,"Ejes de figuras 2, 6 y 7"
+Mapas,z,Intervalo físico de observación,0.0064 a 0.0112,m,Derivado,d por el intervalo de z/d
+Mapas,Nₓ,Abscisas laterales,1033,puntos,Decisión numérica,"simulaciones.abscisas, malla simétrica no uniforme"
+Mapas,Δx,Pasos por tramos desde el eje,0.01 / 0.1 / 0.2,mm,Decisión numérica,"Hasta 2.4 mm, desde 2.4 hasta 10 mm, desde 10 hasta 50 mm"
+Mapas,N_z,Posiciones de detector sobre z,481,puntos,Decisión numérica,"simulaciones.barridos, difiere de los nodos internos de la lente"
+Mapas,Δz,Paso de salida longitudinal,1e-5,m,Derivado,"1.2d/480, paso adimensional 0.0025"
+Figura 3,z/d,Planos de los perfiles,0.3 / 1.7 / 2.3,1,Mesa,"Figura 3, se añade control del campo reflejado en 0.3d"
+Figura 7,N_busq,Muestras iniciales para el pico axial,241,puntos,Decisión numérica,"simulaciones.pico, refinamiento interior y comparación de ambos extremos"
+Optimización,xatol,Tolerancia solicitada a minimize_scalar,1e-12,1,Decisión numérica,"optimizacion.buscar_maximo y simulaciones.pico, distinta de la precisión obtenida"
+FEM,N,Elementos lineales dentro de la placa,4096,elementos,Decisión numérica,"ejecutar_todo.main, figuras principales"
+FEM,h,Tamaño de elemento en la placa,9.765625e-7,m,Derivado,"d/N, cada modo tiene N+1 grados de libertad"
+Hankel,p,Orden de Gauss-Legendre por panel,12,puntos,Decisión numérica,"espectro_angular.nodos, ambos espectros"
+Hankel,s_max,Corte evanescente principal,24,1,Decisión numérica,"s=d√(q²−k₀²), control en resultados/corte.csv"
+Hankel,q_max,Límite de integración principal,6000.32943343284,rad/m,Derivado,"√(k₀²+(s_max/d)²), los nodos de Gauss excluyen extremos"
+Hankel,N_q,Modos principales,696,puntos,Derivado,58 paneles de 12 puntos
+Reflexión,N_ext,Elementos para el modelo dinámico y el campo reflejado,8192,elementos,Decisión numérica,"ejecutar_todo.main, doble de la malla principal"
+Reflexión,s_max,Corte evanescente ampliado,60,1,Decisión numérica,"Modos.propia, necesaria mayor banda para la reacción cerca de la cara"
+Reflexión,q_max,Límite de integración ampliado,15000.1317764118,rad/m,Derivado,√(k₀²+(s_max/d)²)
+Reflexión,N_q,Modos del cálculo ampliado,1560,puntos,Derivado,130 paneles de 12 puntos
+Verificación,N,Mallas de contraste FEM y FDFD,256 / 512 / 1024 / 2048 / 4096 / 8192,elementos,Decisión numérica,validacion.estudio y validacion.pruebas_modos
+Verificación,p_disc,Orden de Gauss para el flujo espacial coaxial,48,puntos,Decisión numérica,"validacion.estudio, control directo en radio"
+Rápido,N,Elementos de la placa y del cálculo ampliado,1024 / 2048,elementos,Decisión numérica,"ejecutar_todo.main, opción --rapido"
+Rápido,p,Orden por panel,6,puntos,Decisión numérica,"ejecutar_todo.main, mismos cortes 24 y 60"
+Rápido,Nₓ × N_z,Puntos de salida de los mapas,201 × 121,puntos,Decisión numérica,simulaciones.abscisas y simulaciones.barridos
+Rápido,n,Puntos por eje en la figura 4,31,puntos,Decisión numérica,figuras45.ejecutar
+FFT,N,Puntos por lado del control cartesiano,128 / 256 / 512 / 768 / 1024,puntos,Decisión numérica,fft_control.verificar_fft
+FFT,h,Paso del control cartesiano,0.0005,m,Decisión numérica,fft_control.cartesiana
+FFT,z,Plano de comparación,0.008,m,Decisión numérica,fft_control.verificar_fft

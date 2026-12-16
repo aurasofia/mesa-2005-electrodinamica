@@ -1,0 +1,37 @@
+test_campo_axial_libre (test_maxwell.Integrales)
+Compara Hz en A/m con el campo retardado de la espira en el eje. ... ok
+test_disco_descentrado (test_maxwell.Integrales)
+Integra Hz en un disco de 3 mm desplazado 2 mm y compara el flujo. ... ok
+test_disipacion_de_la_red (test_maxwell.Integrales)
+Con M compleja, las diagonales reactivas solas violan la pasividad. ... ok
+test_medida_radial (test_maxwell.Integrales)
+Los pesos de i q dq/(4πp₀) integran la constante sin tocar q=K. ... ok
+test_mutua_libre (test_maxwell.Integrales)
+Dos espiras a 8 mm. La integral de línea de Neumann verifica M en H. ... ok
+test_reciprocidad (test_maxwell.Integrales)
+Intercambia las caras de incidencia, ambos radios y el desplazamiento. ... ok
+test_bandas_y_dispersa (test_maxwell.MaxwellTE)
+Contrasta solvers de banda y CSC y mide el residuo complejo. ... ok
+test_ejemplo_manual (test_maxwell.MaxwellTE)
+Reproduce los tres valores nodales de la guía con p₀d=i en vacío. ... ok
+test_incidencia_normal (test_maxwell.MaxwellTE)
+Con εr=μr se adapta la impedancia. T conserva la fase negativa. ... ok
+test_orden_cerca_del_pico (test_maxwell.MaxwellTE)
+A q=1900 m⁻¹ comprueba segundo orden en la transmisión compleja. ... ok
+test_poynting (test_maxwell.MaxwellTE)
+A q=K/2 contrasta la pérdida de flujo con la disipación volumétrica. ... ok
+test_ramas (test_maxwell.MaxwellTE)
+En vacío la salida se propaga o decae. La losa pasiva invierte la fase. ... ok
+test_mutua_compleja (test_puertos.Red)
+Controla V=ZI y las ondas para una Z compleja simétrica (Ω). ... ok
+test_optimo (test_puertos.Red)
+Verifica el máximo ideal adimensional, incluso más allá de y=3. ... ok
+test_recíproca_con_carga (test_puertos.Red)
+Excita en ambos sentidos y mide la pérdida R|I₂|² en W para R=100 Ω. ... ok
+test_red_y_potencia (test_puertos.Red)
+Comprueba S21 y la potencia saliente para 1 W en la red ideal. ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.065s
+
+OK
