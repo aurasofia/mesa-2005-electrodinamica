@@ -1,0 +1,7 @@
+# Dependencias directas de ambas simulaciones y de los informes.
+# Entorno de referencia: Python 3.9.6 sobre macOS arm64.
+numpy==2.0.2
+scipy==1.13.1
+matplotlib==3.9.4
+Pillow==11.3.0
+pypdf==6.21.4

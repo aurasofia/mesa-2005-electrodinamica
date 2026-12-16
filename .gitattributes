@@ -1,0 +1,12 @@
+# Mantener los saltos de línea de los archivos de referencia para SHA-256.
+* -text
+*.py text eol=lf
+*.js text eol=lf
+*.md text eol=lf
+*.pdf binary
+*.png binary
+*.html -diff
+*.csv -text
+reproduccion/resultados/fig2.csv filter=lfs diff=lfs merge=lfs -text
+reproduccion/resultados/fig6.csv filter=lfs diff=lfs merge=lfs -text
+reconstruccion_3d/datos/*.npz filter=lfs diff=lfs merge=lfs -text

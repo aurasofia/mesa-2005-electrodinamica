@@ -1,0 +1,43 @@
+# Entorno, cachés y archivos del sistema
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
+.obsidian/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.mplconfig/
+.venv/
+venv/
+env/
+*.egg-info/
+*.log
+*.tmp
+*~
+# Configuración local y credenciales
+.env
+.env.*
+*.pem
+*.p12
+*.key
+.netrc
+.git-credentials
+credentials*.json
+token*.json
+# Corridas de trabajo. Los resultados de referencia sí están versionados.
+/corridas/
+rapido/
+otra_corrida/
+work/
+outputs/
+*.zip
+# Material editorial del artículo, su copia local y capturas
+Mesa_PRB_2005*.pdf
+paper-*.png
