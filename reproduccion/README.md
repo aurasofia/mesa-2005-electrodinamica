@@ -2,12 +2,6 @@
 
 Reproducción computacional de las figuras 4 a 7 de F. Mesa, M. J. Freire, R. Marqués y J. D. Baena, [Physical Review B 72, 235117 (2005)](https://doi.org/10.1103/PhysRevB.72.235117). El artículo se identifica por su DOI y se excluye de esta distribución. Se trabaja con las espiras de la figura 1 y una placa transversalmente infinita a 3 GHz.
 
-## Si dispones de diez minutos
-
-1. Abre el [resumen de dos páginas](documentacion/Resumen_equipo.pdf). Identifica qué cambia entre mantener 1 A en la fuente y enviar 1 W al puerto.
-2. Mira [la figura 6 ampliada](figuras/detalle6.png) y [las curvas de carga](figuras/fig7.png). La posición axial de máxima transmisión del modelo reactivo es 7,830 mm con R = 0 Ω. La imagen ideal está a 8 mm. En el mapa ideal hay una cresta de posiciones adaptadas.
-3. Consulta [las tres redes](figuras/pasividad.png). La mixta contradice la pasividad. La dinámica reduce el máximo axial a −4,84 dB con R = 0 Ω.
-4. Para la exposición, usa las páginas 57 a 69 de la [guía](documentacion/Guia_completa_metodos_numericos_Mesa_2005.pdf). El [informe](documentacion/Informe_Mesa_2005.pdf) incluye el código como anexo. Los textos editables de metodología y de validación están en [09_informe.md](documentacion/09_informe.md) y [06_validacion.md](documentacion/06_validacion.md).
 
 ## Ejecutar en macOS o Linux
 
@@ -55,13 +49,7 @@ La simulación utiliza el backend Agg de Matplotlib. No abre ventanas. Los forma
 
 La figura 4 es una red algebraica, la 5 es optimización, y la 6 y la 7 incorporan Maxwell por Galerkin, integración compleja y resolución de puertos. El detector explora x entre −50 y 50 mm a y = 0 y z/d entre 1,6 y 2,8. El cálculo de M integra el flujo en el área completa. La respuesta principal sale de 4096 elementos en la placa, 696 modos espectrales y 1033 × 481 posiciones. El término reflejado cerca de la salida requiere mayor banda. Para ese control se usan 8192 elementos y 1560 modos. El modo rápido usa 1024 y 2048 elementos respectivamente.
 
-## Datos que conviene consultar
 
-- [metricas.json](resultados/metricas.json) contiene los indicadores de la corrida completa. [maximos.csv](resultados/maximos.csv) recoge los 15 máximos axiales de los tres modelos, la condición de borde y la corriente RMS. El valor 1 en borde indica el extremo del intervalo.
-- fig2.csv y fig6.csv contienen los mapas rectangulares completos, con x en mm y z/d. El paso transversal varía por tramos. En cada bloque de altura fija, x aumenta. Para reconstruir el mapa usa las coordenadas guardadas. fig3.csv contiene el perfil directo de la fuente y también el total con reflexión.
-- fig4.csv y fig5.csv incluyen la evaluación de control y los errores del sistema de puertos. fig7.csv conserva las corrientes, la mutua usada, las amplitudes de transmisión, la potencia absorbida y los autovalores por posición. eje.csv conserva M compleja aun cuando la red utiliza solo su parte real. transversal.csv compara el corte ideal con el del pico axial.
-- espectro.csv contiene trazas FEM y de referencia. En la columna de absorbancia los valores nan identifican modos evanescentes a los que no se aplica el balance propagante. green_3.csv registra la forma impresa, la conversión y la referencia de Maxwell.
-- modos.csv, malla.csv, cuadratura.csv, corte.csv, muestreo_mapa.csv, fft.csv y fft_perfil.csv separan los controles físicos de los de integración y muestreo. Para una cantidad compleja Q, el error global es el máximo de la diferencia en módulo dividido por el máximo del módulo de la referencia, en los mismos puntos. Los errores por modo se calculan individualmente.
 
 ## Resultados y advertencias
 
